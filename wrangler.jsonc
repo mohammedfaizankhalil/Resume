@@ -1,0 +1,15 @@
+{
+  "name": "my-resume",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "RESUME_KV",
+      "id": "YOUR_KV_NAMESPACE_ID"
+    }
+  ]
+}
