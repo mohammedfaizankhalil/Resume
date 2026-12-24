@@ -771,6 +771,20 @@
       background: var(--border);
     }
 
+    /* Scroll-filled vertical progress line */
+    .career-timeline::after {
+      content: "";
+      position: absolute;
+      left: 9px;
+      top: 10px;
+      width: 2px;
+      height: var(--timeline-fill, 0%);
+      background: linear-gradient(to bottom, var(--coral), var(--blue));
+      box-shadow: 0 0 10px var(--coral-glow);
+      z-index: 1;
+      transition: height 0.08s linear;
+    }
+
     .timeline-company {
       position: relative;
     }
@@ -785,6 +799,13 @@
       background: var(--bg);
       border: 2px solid var(--muted);
       z-index: 2;
+      transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .company-marker.is-filled {
+      background: var(--coral);
+      border-color: var(--coral);
+      box-shadow: 0 0 0 5px var(--coral-glow);
     }
 
     .company-marker.is-current {
@@ -1264,7 +1285,7 @@
     .tilt-card h3,
     .tilt-card .stat-num {
       transform: translateZ(26px);
-      display: inline-block;
+      display: block;
     }
 
     .tilt-card p,
@@ -2162,19 +2183,30 @@
       <p class="section-eyebrow">04 / Academic</p>
       <h2 class="section-title">Education</h2>
     </div>
-    <div class="tilt-card" data-cursor="COMSATS">
-      <div class="exp-top" style="margin:0;">
-        <div>
-          <h3>B.S. in Software Engineering</h3>
-          <p style="margin:0;">COMSATS University Islamabad, Lahore Campus</p>
+    <div style="display: grid; gap: 1.25rem;">
+      <div class="tilt-card" data-cursor="COMSATS">
+        <div class="exp-top" style="margin:0;">
+          <div>
+            <h3>B.S. in Software Engineering</h3>
+            <p style="margin:0;">COMSATS University Islamabad, Lahore Campus</p>
+          </div>
+          <div class="edu-badge-3d" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10L12 5 2 10l10 5 10-5z" />
+              <path d="M6 12v5c3 3 9 3 12 0v-5" />
+            </svg>
+          </div>
+          <span class="exp-date">Dec 2025</span>
         </div>
-        <div class="edu-badge-3d" aria-hidden="true">
-          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 10L12 5 2 10l10 5 10-5z" />
-            <path d="M6 12v5c3 3 9 3 12 0v-5" />
-          </svg>
+      </div>
+
+      <div class="tilt-card" data-cursor="Fazaia">
+        <div class="exp-top" style="margin:0;">
+          <div>
+            <h3>Intermediate / Higher Secondary Education</h3>
+            <p style="margin:0;">Fazaia College Lahore</p>
+          </div>
         </div>
-        <span class="exp-date">Graduated Jan 2026</span>
       </div>
     </div>
   </section>
@@ -2372,6 +2404,39 @@
         }
       });
     });
+
+    // Scroll-filled Experience timeline line & marker dots
+    const timeline = document.querySelector(".career-timeline");
+    const markers = document.querySelectorAll(".timeline-company .company-marker");
+
+    function updateTimelineScroll() {
+      if (!timeline) return;
+      const rect = timeline.getBoundingClientRect();
+      const triggerPoint = window.innerHeight * 0.65;
+      const total = rect.height;
+      const progressed = Math.min(Math.max(triggerPoint - rect.top, 0), total);
+      const pct = total > 0 ? (progressed / total) * 100 : 0;
+
+      timeline.style.setProperty("--timeline-fill", `${pct.toFixed(1)}%`);
+
+      markers.forEach((marker) => {
+        const mRect = marker.getBoundingClientRect();
+        if (mRect.top <= triggerPoint) {
+          marker.classList.add("is-filled");
+        } else {
+          marker.classList.remove("is-filled");
+        }
+      });
+    }
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      window.addEventListener("scroll", updateTimelineScroll, { passive: true });
+      window.addEventListener("resize", updateTimelineScroll, { passive: true });
+      updateTimelineScroll();
+    } else {
+      timeline?.style.setProperty("--timeline-fill", "100%");
+      markers.forEach((m) => m.classList.add("is-filled"));
+    }
 
     // 4. Left-Side Vertical Dash Scroll Spy
     const dashes = document.querySelectorAll(".side-dash");
