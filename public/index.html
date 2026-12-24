@@ -177,6 +177,10 @@
       color: #3f3f46;
     }
 
+    [data-theme="light"] .role-bullets {
+      color: #3f3f46;
+    }
+
     [data-theme="light"] .exp-top p,
     [data-theme="light"] .stat-num {
       color: #0b0b0f;
@@ -734,31 +738,288 @@
       color: #d4d4d8;
     }
 
-    /* Timeline List */
-    .exp-list {
-      display: grid;
-      gap: 1.25rem;
+    /* =========================================
+       EXPERIENCE & SKILLS (SCOPED REDESIGN)
+       ========================================= */
+    #experience,
+    #skills {
+      padding-top: 96px;
+      padding-bottom: 96px;
     }
 
-    .exp-item {
-      display: grid;
-      grid-template-columns: 230px 1fr;
-      gap: 0.75rem 2rem;
-      align-items: start;
-      padding: 2rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
+    #experience .section-head,
+    #skills .section-head {
+      margin-bottom: 32px;
     }
 
-    .exp-role {
-      font-size: 1.25rem;
-      margin-bottom: 0.35rem;
+    /* --- Career Timeline --- */
+    .career-timeline {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      padding-left: 36px;
     }
 
-    .exp-company {
+    .career-timeline::before {
+      content: "";
+      position: absolute;
+      left: 9px;
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      background: var(--border);
+    }
+
+    .timeline-company {
+      position: relative;
+    }
+
+    .company-marker {
+      position: absolute;
+      left: -36px;
+      top: 6px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--muted);
+      z-index: 2;
+    }
+
+    .company-marker.is-current {
+      background: var(--coral);
+      border-color: var(--coral);
+      box-shadow: 0 0 0 5px var(--coral-glow);
+    }
+
+    .company-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px 14px;
+      margin-bottom: 14px;
+    }
+
+    .company-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .company-meta {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
       color: var(--muted);
-      margin-bottom: 0.9rem;
+    }
+
+    .company-progression {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      padding-left: 16px;
+      border-left: 1px dashed var(--border);
+    }
+
+    .role-entry {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+    }
+
+    .role-entry:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .role-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px 24px;
+    }
+
+    .role-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .role-entry.is-current .role-title {
+      font-size: clamp(1.35rem, 2.6vw, 1.7rem);
+      font-weight: 800;
+    }
+
+    .role-date {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .role-entry.is-current .role-date {
+      color: var(--coral);
+    }
+
+    .role-summary {
+      margin-top: 6px;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .role-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--coral);
+      cursor: pointer;
+      padding: 2px 0;
+    }
+
+    .role-toggle:hover {
+      text-decoration: underline;
+    }
+
+    .role-toggle:focus-visible {
+      outline: 2px solid var(--coral);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .role-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease;
+    }
+
+    .role-entry.is-open .role-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .role-panel-inner {
+      overflow: hidden;
+    }
+
+    .role-bullets {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 0.95rem;
+      color: #d4d4d8;
+    }
+
+    .role-bullets li {
+      position: relative;
+      padding-left: 16px;
+    }
+
+    .role-bullets li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--coral);
+    }
+
+    .metric-highlight {
+      color: var(--coral);
+      font-weight: 700;
+    }
+
+    .role-tools {
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* --- Skills Tabs & Evidence List --- */
+    .skills-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .skill-tab {
+      position: relative;
+      padding: 0 0 12px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 0.15s ease;
+    }
+
+    .skill-tab:hover {
+      color: var(--text);
+    }
+
+    .skill-tab[aria-selected="true"] {
+      color: var(--text);
+    }
+
+    .skill-tab[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: var(--coral);
+    }
+
+    .skill-tab:focus-visible {
+      outline: 2px solid var(--coral);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    .skills-panel {
+      display: none;
+    }
+
+    .skills-panel.is-active {
+      display: block;
+    }
+
+    .skill-rows {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .skill-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .skill-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .skill-name {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .skill-evidence {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: right;
     }
 
     .runner-link {
@@ -1042,113 +1303,10 @@
       50% { transform: translateY(-16px) rotate(6deg); }
     }
 
-    /* =========================================
-       LIGHT MODE 3D ORBIT & BADGE POLISH
-       ========================================= */
-    [data-theme="light"] .orbit-core {
-      box-shadow:
-        -12px 0 32px rgba(255, 68, 34, 0.25),
-        12px 0 32px rgba(37, 99, 235, 0.25),
-        0 12px 24px rgba(11, 11, 15, 0.12);
-    }
-
-    [data-theme="light"] .orbit-ring {
-      border: 1.5px dashed rgba(11, 11, 15, 0.18);
-    }
-
-    [data-theme="light"] .orbit-node {
-      background: #ffffff;
-      color: #0b0b0f;
-      border-color: rgba(11, 11, 15, 0.1);
-      box-shadow: 0 8px 20px rgba(11, 11, 15, 0.08);
-    }
-
     [data-theme="light"] .edu-badge-3d {
       background: linear-gradient(145deg, rgba(255, 68, 34, 0.12), rgba(37, 99, 235, 0.12));
       border-color: rgba(11, 11, 15, 0.1);
       box-shadow: 0 10px 24px rgba(11, 11, 15, 0.06);
-    }
-
-    /* Balanced Skills layout spacing */
-    .skills-3d-wrap {
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 2.5rem;
-      align-items: center;
-    }
-
-    .skills-3d-wrap .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.25rem;
-    }
-
-    .orbit-stage {
-      position: relative;
-      width: 100%;
-      height: 300px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      perspective: 900px;
-    }
-
-    .orbit-core {
-      width: 78px;
-      height: 78px;
-      border-radius: 22px;
-      background: linear-gradient(135deg, var(--coral), var(--blue));
-      box-shadow:
-        -14px 0 36px var(--coral-glow),
-        14px 0 36px var(--blue-glow);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 1.15rem;
-      color: #fff;
-      transform: rotateX(18deg) rotateY(-18deg);
-      animation: coreSpin 9s ease-in-out infinite;
-    }
-
-    @keyframes coreSpin {
-      0%, 100% { transform: rotateX(18deg) rotateY(-18deg) translateY(0); }
-      50% { transform: rotateX(-16deg) rotateY(22deg) translateY(-10px); }
-    }
-
-    .orbit-ring {
-      position: absolute;
-      width: 220px;
-      height: 220px;
-      border-radius: 50%;
-      border: 1px dashed rgba(255, 255, 255, 0.16);
-      transform-style: preserve-3d;
-      animation: ringRotate 16s linear infinite;
-    }
-
-    [data-theme="light"] .orbit-ring {
-      border-color: rgba(11, 11, 15, 0.16);
-    }
-
-    .orbit-node {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      padding: 0.35rem 0.72rem;
-      border-radius: 999px;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 600;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
-      white-space: nowrap;
-      transform: translate(-50%, -50%) rotate(var(--angle)) translateX(110px) rotate(calc(var(--angle) * -1));
-    }
-
-    @keyframes ringRotate {
-      from { transform: rotateX(62deg) rotateZ(0deg); }
-      to { transform: rotateX(62deg) rotateZ(360deg); }
     }
 
     /* Education & Footer 3D Card Depth */
@@ -1178,6 +1336,9 @@
 
       .section-head {
         margin-bottom: 2rem;
+      }
+
+      #work .section-head {
         padding-right: 76px;
       }
 
@@ -1191,46 +1352,8 @@
         opacity: 0.95;
       }
 
-      .skills-3d-wrap {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-      }
-
-      .orbit-stage {
-        height: 240px;
-        margin: 0.5rem auto 0;
-      }
-
-      .orbit-ring {
-        width: 185px;
-        height: 185px;
-      }
-
-      .orbit-node {
-        font-size: 0.68rem;
-        padding: 0.28rem 0.6rem;
-        transform: translate(-50%, -50%) rotate(var(--angle)) translateX(92px) rotate(calc(var(--angle) * -1));
-      }
-
-      .orbit-core {
-        width: 64px;
-        height: 64px;
-        font-size: 1rem;
-        border-radius: 18px;
-      }
-
       .tilt-card {
         padding: 1.5rem;
-      }
-
-      .exp-item {
-        grid-template-columns: 1fr;
-        gap: 1rem;
-        padding: 1.5rem;
-      }
-
-      .exp-item .exp-date {
-        justify-self: start;
       }
 
       .footer {
@@ -1263,13 +1386,31 @@
         right: 1rem;
       }
 
-      .orbit-ring {
-        width: 160px;
-        height: 160px;
+    }
+
+    @media (max-width: 768px) {
+      #experience,
+      #skills {
+        padding-top: 64px;
+        padding-bottom: 64px;
       }
 
-      .orbit-node {
-        transform: translate(-50%, -50%) rotate(var(--angle)) translateX(80px) rotate(calc(var(--angle) * -1));
+      .role-head {
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .role-date {
+        order: -1;
+      }
+
+      .skill-row {
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .skill-evidence {
+        text-align: left;
       }
     }
 
@@ -1288,7 +1429,6 @@
 
     @media print {
       .sec-3d-prop,
-      .orbit-stage,
       .edu-badge-3d { display: none !important; }
       .tilt-card * { transform: none !important; }
     }
@@ -1296,7 +1436,10 @@
     @media (prefers-reduced-motion: reduce) {
       .cert-card,
       .cert-badge-3d,
-      .cert-body {
+      .cert-body,
+      .role-panel,
+      .skill-tab,
+      .role-toggle {
         transform: none !important;
         transition: none !important;
       }
@@ -1783,79 +1926,138 @@
 
   <!-- Experience -->
   <section id="experience" class="section">
-    <div class="sec-3d-prop prop-left" data-parallax="-0.15" aria-hidden="true">
-      <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="16" y="16" width="88" height="88" rx="22" fill="var(--prop-face)" stroke="var(--prop-stroke)" stroke-width="3" />
-        <path d="M48 44L32 60L48 76M72 44L88 60L72 76M64 38L56 82" stroke="#ff4422" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-    </div>
-
     <div class="section-head">
       <p class="section-eyebrow">02 / Career</p>
       <h2 class="section-title">Experience</h2>
     </div>
 
-    <div class="exp-list">
-      <article class="exp-item">
-        <div class="exp-date">Feb 2026 &ndash; Present &middot; 11 mos</div>
-        <div>
-          <h3 class="exp-role">Software Developer &middot; Full-time</h3>
-          <p class="exp-company">Powersoft19 &middot; Lahore, Pakistan</p>
-          <ul class="exp-bullets">
-            <li>Lead manual and automated QA cycles across cross-platform web and mobile client applications on iOS, Android, and web.</li>
-            <li>Author and maintain automated regression scripts in Java with Selenium WebDriver to strengthen release confidence.</li>
-            <li>Validate REST APIs in Postman and manage defect reproduction, triage, and verification in Jira within Agile/Scrum sprints.</li>
-          </ul>
+    <div class="career-timeline">
+      <div class="timeline-company">
+        <span class="company-marker is-current" aria-hidden="true"></span>
+        <div class="company-header">
+          <span class="company-name">Powersoft19</span>
+          <span class="company-meta">1 yr 2 mos &middot; Lahore, Pakistan</span>
         </div>
-      </article>
 
-      <article class="exp-item">
-        <div class="exp-date">Nov 2025 &ndash; Jan 2026 &middot; 3 mos</div>
-        <div>
-          <h3 class="exp-role">QA/Test Intern &middot; Internship</h3>
-          <p class="exp-company">Powersoft19 &middot; Lahore, Pakistan</p>
-          <ul class="exp-bullets">
-            <li>Executed functional, regression, and exploratory testing cycles across cross-platform web and mobile client applications.</li>
-            <li>Documented reproducible bug reports and supported release verification alongside engineering teams, earning conversion to a full-time role.</li>
-          </ul>
-        </div>
-      </article>
+        <div class="company-progression">
+          <article class="role-entry is-current is-open">
+            <div class="role-head">
+              <h3 class="role-title">Software Developer &middot; Full-time</h3>
+              <span class="role-date">Feb 2026 &ndash; Present &middot; 11 mos</span>
+            </div>
+            <ul class="role-bullets">
+              <li>Lead manual and automated QA cycles across cross-platform web and mobile client applications on iOS, Android, and web.</li>
+              <li>Author and maintain automated regression scripts in Java with Selenium WebDriver to strengthen release confidence.</li>
+              <li>Validate REST APIs in Postman and manage defect reproduction, triage, and verification in Jira within Agile/Scrum sprints.</li>
+            </ul>
+            <p class="role-tools">Tools: Java, Selenium WebDriver, Postman, Jira</p>
+          </article>
 
-      <article class="exp-item">
-        <div class="exp-date">Jul 2025 &ndash; Oct 2025 &middot; 4 mos</div>
-        <div>
-          <h3 class="exp-role">User Interface Designer &middot; Contract</h3>
-          <p class="exp-company">Prymis Technologies &middot; Remote</p>
-          <ul class="exp-bullets">
-            <li>Translated product requirements and user feedback into wireframes and high-fidelity Figma prototypes.</li>
-            <li>Ran iterative usability testing with cross-functional teams to uncover edge cases and streamline user flows before engineering handoff.</li>
-          </ul>
+          <article class="role-entry">
+            <div class="role-head">
+              <h3 class="role-title">QA/Test Intern &middot; Internship</h3>
+              <span class="role-date">Nov 2025 &ndash; Jan 2026 &middot; 3 mos</span>
+            </div>
+            <p class="role-summary">Executed functional, regression, and exploratory testing cycles, earning conversion to a full-time role.</p>
+            <button type="button" class="role-toggle" aria-expanded="false" aria-controls="panel-ps-intern">
+              View details +
+            </button>
+            <div class="role-panel" id="panel-ps-intern">
+              <div class="role-panel-inner">
+                <ul class="role-bullets">
+                  <li>Executed functional, regression, and exploratory testing cycles across cross-platform web and mobile client applications.</li>
+                  <li>Documented reproducible bug reports and supported release verification alongside engineering teams, earning conversion to a full-time role.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
         </div>
-      </article>
+      </div>
 
-      <article class="exp-item">
-        <div class="exp-date">Mar 2025 &ndash; Jun 2025 &middot; 4 mos</div>
-        <div>
-          <h3 class="exp-role">Figma Designer &middot; Internship</h3>
-          <p class="exp-company">SterickTech &middot; Lahore, Hybrid</p>
-          <ul class="exp-bullets">
-            <li>Designed responsive web and mobile interfaces in Figma with structured developer handoff specifications.</li>
-            <li>Evaluated and refined user flows alongside product teams based on iterative feedback and usability checks.</li>
-          </ul>
+      <div class="timeline-company">
+        <span class="company-marker" aria-hidden="true"></span>
+        <div class="company-header">
+          <span class="company-name">Prymis Technologies</span>
+          <span class="company-meta">Remote</span>
         </div>
-      </article>
 
-      <article class="exp-item">
-        <div class="exp-date">Jul 2024 &ndash; Aug 2024 &middot; 2 mos</div>
-        <div>
-          <h3 class="exp-role">Information Technology Intern &middot; Internship</h3>
-          <p class="exp-company">Lucky Core Industries &middot; Sheikhupura, Punjab, Pakistan &middot; On-site</p>
-          <ul class="exp-bullets">
-            <li>Diagnosed and resolved 150+ hardware and software incidents across departments using structured root-cause analysis.</li>
-            <li>Provided direct end-user technical support and documented recurring issues to speed up resolution times.</li>
-          </ul>
+        <article class="role-entry">
+          <div class="role-head">
+            <h3 class="role-title">User Interface Designer &middot; Contract</h3>
+            <span class="role-date">Jul 2025 &ndash; Oct 2025 &middot; 4 mos</span>
+          </div>
+          <p class="role-summary">Translated product requirements into Figma prototypes and ran iterative usability testing.</p>
+          <button type="button" class="role-toggle" aria-expanded="false" aria-controls="panel-prymis">
+            View details +
+          </button>
+          <div class="role-panel" id="panel-prymis">
+            <div class="role-panel-inner">
+              <ul class="role-bullets">
+                <li>Translated product requirements and user feedback into wireframes and high-fidelity Figma prototypes.</li>
+                <li>Ran iterative usability testing with cross-functional teams to uncover edge cases and streamline user flows before engineering handoff.</li>
+              </ul>
+              <p class="role-tools">Tools: Figma</p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="timeline-company">
+        <span class="company-marker" aria-hidden="true"></span>
+        <div class="company-header">
+          <span class="company-name">SterickTech</span>
+          <span class="company-meta">Lahore &middot; Hybrid</span>
         </div>
-      </article>
+
+        <article class="role-entry">
+          <div class="role-head">
+            <h3 class="role-title">Figma Designer &middot; Internship</h3>
+            <span class="role-date">Mar 2025 &ndash; Jun 2025 &middot; 4 mos</span>
+          </div>
+          <p class="role-summary">Designed responsive web and mobile interfaces in Figma with structured developer handoffs.</p>
+          <button type="button" class="role-toggle" aria-expanded="false" aria-controls="panel-sterick">
+            View details +
+          </button>
+          <div class="role-panel" id="panel-sterick">
+            <div class="role-panel-inner">
+              <ul class="role-bullets">
+                <li>Designed responsive web and mobile interfaces in Figma with structured developer handoff specifications.</li>
+                <li>Evaluated and refined user flows alongside product teams based on iterative feedback and usability checks.</li>
+              </ul>
+              <p class="role-tools">Tools: Figma</p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="timeline-company">
+        <span class="company-marker" aria-hidden="true"></span>
+        <div class="company-header">
+          <span class="company-name">Lucky Core Industries</span>
+          <span class="company-meta">Sheikhupura, Punjab, Pakistan &middot; On-site</span>
+        </div>
+
+        <article class="role-entry">
+          <div class="role-head">
+            <h3 class="role-title">Information Technology Intern &middot; Internship</h3>
+            <span class="role-date">Jul 2024 &ndash; Aug 2024 &middot; 2 mos</span>
+          </div>
+          <p class="role-summary">
+            <span class="metric-highlight">150+ incidents resolved</span> across hardware and software using structured root-cause analysis.
+          </p>
+          <button type="button" class="role-toggle" aria-expanded="false" aria-controls="panel-lci">
+            View details +
+          </button>
+          <div class="role-panel" id="panel-lci">
+            <div class="role-panel-inner">
+              <ul class="role-bullets">
+                <li>Diagnosed and resolved <span class="metric-highlight">150+ incidents resolved</span> (hardware and software) across departments using structured root-cause analysis.</li>
+                <li>Provided direct end-user technical support and documented recurring issues to speed up resolution times.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -1866,55 +2068,91 @@
       <h2 class="section-title">Skills</h2>
     </div>
 
-    <div class="skills-3d-wrap">
-      <div class="grid-2" style="grid-template-columns: 1fr;">
-        <div class="tilt-card" data-cursor="Backend">
-          <span class="card-tag">Backend &amp; Architecture</span>
-          <div class="pills">
-            <span class="pill">C#</span>
-            <span class="pill">ASP.NET Core</span>
-            <span class="pill">PostgreSQL</span>
-            <span class="pill">REST APIs</span>
-            <span class="pill">JWT Auth</span>
-            <span class="pill">Docker</span>
-            <span class="pill">Git</span>
-          </div>
-        </div>
+    <div class="skills-tabs" role="tablist" aria-label="Skill categories">
+      <button type="button" class="skill-tab" role="tab" id="tab-qa" aria-selected="true" aria-controls="panel-qa">
+        QA &amp; Automation
+      </button>
+      <button type="button" class="skill-tab" role="tab" id="tab-backend" aria-selected="false" aria-controls="panel-backend" tabindex="-1">
+        Backend
+      </button>
+      <button type="button" class="skill-tab" role="tab" id="tab-design" aria-selected="false" aria-controls="panel-design" tabindex="-1">
+        Design &amp; Frontend
+      </button>
+    </div>
 
-        <div class="tilt-card" data-cursor="QA">
-          <span class="card-tag">QA &amp; Automation</span>
-          <div class="pills">
-            <span class="pill">Java</span>
-            <span class="pill">Selenium WebDriver</span>
-            <span class="pill">Postman</span>
-            <span class="pill">Jira</span>
-            <span class="pill">iOS / Android / Web Testing</span>
-          </div>
-        </div>
+    <div id="panel-qa" class="skills-panel is-active" role="tabpanel" aria-labelledby="tab-qa">
+      <ul class="skill-rows">
+        <li class="skill-row">
+          <span class="skill-name">Manual &amp; Exploratory Testing (iOS, Android, Web)</span>
+          <span class="skill-evidence">Powersoft19</span>
+        </li>
+        <li class="skill-row">
+          <span class="skill-name">Regression &amp; Release Verification</span>
+          <span class="skill-evidence">Powersoft19</span>
+        </li>
+        <li class="skill-row">
+          <span class="skill-name">Selenium WebDriver (Java)</span>
+          <span class="skill-evidence">Powersoft19</span>
+        </li>
+        <li class="skill-row">
+          <span class="skill-name">REST API Testing (Postman)</span>
+          <span class="skill-evidence">Powersoft19</span>
+        </li>
+        <li class="skill-row">
+          <span class="skill-name">Defect Lifecycle &amp; Jira (Agile/Scrum)</span>
+          <span class="skill-evidence">Powersoft19</span>
+        </li>
+      </ul>
+    </div>
 
-        <div class="tilt-card" data-cursor="Design">
-          <span class="card-tag">Design &amp; Frontend</span>
-          <div class="pills">
-            <span class="pill">Figma</span>
-            <span class="pill">HTML5</span>
-            <span class="pill">CSS3</span>
-            <span class="pill">JavaScript</span>
-            <span class="pill">Responsive UI/UX</span>
-            <span class="pill">MERN Stack</span>
-          </div>
-        </div>
-      </div>
+    <div id="panel-backend" class="skills-panel" role="tabpanel" aria-labelledby="tab-backend" hidden>
+      <ul class="skill-rows">
+        <li class="skill-row">
+          <span class="skill-name">C# &amp; ASP.NET Core</span>
+          <span class="skill-evidence">UserManagementApi</span>
+        </li>
+        <li class="skill-row">
+          <span class="skill-name">PostgreSQL</span>
+          <span class="skill-evidence">UserManagementApi</span>
+        </li>
+        <li class="skill-row">
+          <span class="skill-name">JWT Authentication</span>
+          <span class="skill-evidence">UserManagementApi</span>
+        </li>
+        <li class="skill-row">
+          <span class="skill-name">Docker &amp; Integration Testing</span>
+          <span class="skill-evidence">UserManagementApi</span>
+        </li>
+        <li class="skill-row">
+          <span class="skill-name">Git &amp; GitHub Actions CI</span>
+          <span class="skill-evidence">UserManagementApi &middot; This Portfolio</span>
+        </li>
+        <li class="skill-row">
+          <span class="skill-name">Cloudflare Workers &amp; KV</span>
+          <span class="skill-evidence">This Portfolio</span>
+        </li>
+      </ul>
+    </div>
 
-      <div class="orbit-stage" aria-hidden="true">
-        <div class="orbit-core">MFK</div>
-        <div class="orbit-ring">
-          <span class="orbit-node" style="--angle: 0deg;">C#</span>
-          <span class="orbit-node" style="--angle: 72deg;">.NET</span>
-          <span class="orbit-node" style="--angle: 144deg;">PostgreSQL</span>
-          <span class="orbit-node" style="--angle: 216deg;">Selenium</span>
-          <span class="orbit-node" style="--angle: 288deg;">Docker</span>
-        </div>
-      </div>
+    <div id="panel-design" class="skills-panel" role="tabpanel" aria-labelledby="tab-design" hidden>
+      <ul class="skill-rows">
+        <li class="skill-row">
+          <span class="skill-name">Figma &amp; Interactive Prototyping</span>
+          <span class="skill-evidence">Prymis Technologies &middot; SterickTech &middot; Chalo</span>
+        </li>
+        <li class="skill-row">
+          <span class="skill-name">Usability Testing &amp; Developer Handoff</span>
+          <span class="skill-evidence">Prymis Technologies &middot; SterickTech</span>
+        </li>
+        <li class="skill-row">
+          <span class="skill-name">MERN Stack (MongoDB, Express, React, Node.js)</span>
+          <span class="skill-evidence">Manage My Property</span>
+        </li>
+        <li class="skill-row">
+          <span class="skill-name">HTML5, CSS3 &amp; JavaScript</span>
+          <span class="skill-evidence">This Portfolio</span>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -2091,6 +2329,50 @@
       });
     }
 
+    // Experience accordion (mouse, touch, Enter/Space via button)
+    document.querySelectorAll(".role-toggle").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const entry = btn.closest(".role-entry");
+        const isOpen = entry.classList.toggle("is-open");
+        btn.setAttribute("aria-expanded", String(isOpen));
+        btn.textContent = isOpen ? "Hide details −" : "View details +";
+      });
+    });
+
+    // Skills tabs (mouse, touch, arrow-key navigation)
+    const skillTabs = Array.from(document.querySelectorAll(".skill-tab"));
+    const skillPanels = Array.from(document.querySelectorAll(".skills-panel"));
+
+    function activateTab(tab) {
+      skillTabs.forEach((t) => {
+        const selected = t === tab;
+        t.setAttribute("aria-selected", String(selected));
+        t.tabIndex = selected ? 0 : -1;
+      });
+      skillPanels.forEach((p) => {
+        const active = p.id === tab.getAttribute("aria-controls");
+        p.classList.toggle("is-active", active);
+        p.hidden = !active;
+      });
+    }
+
+    skillTabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => activateTab(tab));
+      tab.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          const next = skillTabs[(index + 1) % skillTabs.length];
+          next.focus();
+          activateTab(next);
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          const prev = skillTabs[(index - 1 + skillTabs.length) % skillTabs.length];
+          prev.focus();
+          activateTab(prev);
+        }
+      });
+    });
+
     // 4. Left-Side Vertical Dash Scroll Spy
     const dashes = document.querySelectorAll(".side-dash");
     const sections = Array.from(dashes).map((d) => document.getElementById(d.dataset.sec));
@@ -2199,13 +2481,13 @@
     // =========================================
     (function () {
       // A. Auto-tag section headers, cards, and footer for reveal
-      const targets = document.querySelectorAll(".section-head, .tilt-card, .exp-item, .footer");
+      const targets = document.querySelectorAll(".section-head, .tilt-card, .role-entry, .skill-row, .footer");
       targets.forEach((el) => {
         el.classList.add("scroll-reveal");
       });
 
       // Stagger delays inside grids and stacks
-      document.querySelectorAll(".grid-2, .grid-3, .exp-list").forEach((group) => {
+      document.querySelectorAll(".grid-2, .grid-3, .career-timeline").forEach((group) => {
         Array.from(group.children).forEach((child, idx) => {
           child.style.setProperty("--reveal-delay", `${idx * 90}ms`);
         });
