@@ -733,9 +733,29 @@
     }
 
     /* Timeline List */
-    .exp-stack {
+    .exp-list {
       display: grid;
       gap: 1.25rem;
+    }
+
+    .exp-item {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: 1.5rem;
+      padding: 2rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+    }
+
+    .exp-role {
+      font-size: 1.25rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .exp-company {
+      color: var(--muted);
+      margin-bottom: 0.9rem;
     }
 
     .exp-top {
@@ -1090,6 +1110,16 @@
 
       .tilt-card {
         padding: 1.5rem;
+      }
+
+      .exp-item {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        padding: 1.5rem;
+      }
+
+      .exp-item .exp-date {
+        justify-self: start;
       }
 
       .footer {
@@ -1631,45 +1661,66 @@
       <h2 class="section-title">Experience</h2>
     </div>
 
-    <div class="exp-stack">
-      <article class="tilt-card" data-cursor="PowerSoft19">
-        <div class="exp-top">
-          <div>
-            <h3>QA/Test Engineer &amp; Software Engineer</h3>
-            <p style="margin:0; color:#d4d4d8;">PowerSoft19 &middot; Lahore, Pakistan</p>
-          </div>
-          <span class="exp-date">Feb 2026 &ndash; Present</span>
+    <div class="exp-list">
+      <article class="exp-item">
+        <div class="exp-date">Feb 2026 &ndash; Present</div>
+        <div>
+          <h3 class="exp-role">Software Developer &middot; Full-time</h3>
+          <p class="exp-company">Powersoft19 &middot; Lahore, Pakistan</p>
+          <ul class="exp-bullets">
+            <li>Lead manual and automated QA cycles across cross-platform web and mobile client applications on iOS, Android, and web.</li>
+            <li>Author and maintain automated regression scripts in Java with Selenium WebDriver to strengthen release confidence.</li>
+            <li>Validate REST APIs in Postman and manage defect reproduction, triage, and verification in Jira within Agile/Scrum sprints.</li>
+          </ul>
         </div>
-        <ul class="exp-bullets">
-          <li>Lead manual &amp; automated QA cycles across iOS, Android, and web apps (Ocufii, Gun Safe Place, Safe Confidence Academy &amp; Notify, SecureMe Connect).</li>
-          <li>Author automated regression scripts in Java with Selenium WebDriver, validate REST APIs in Postman, and manage Agile/Scrum defect lifecycles in Jira.</li>
-        </ul>
       </article>
 
-      <article class="tilt-card" data-cursor="PowerSoft19">
-        <div class="exp-top">
-          <div>
-            <h3>QA/Test Intern</h3>
-            <p style="margin:0; color:#d4d4d8;">PowerSoft19 &middot; Lahore, Pakistan</p>
-          </div>
-          <span class="exp-date">Nov 2025 &ndash; Jan 2026</span>
+      <article class="exp-item">
+        <div class="exp-date">Nov 2025 &ndash; Jan 2026</div>
+        <div>
+          <h3 class="exp-role">QA/Test Intern &middot; Internship</h3>
+          <p class="exp-company">Powersoft19 &middot; Lahore, Pakistan</p>
+          <ul class="exp-bullets">
+            <li>Executed functional, regression, and exploratory testing cycles across cross-platform web and mobile client applications.</li>
+            <li>Documented reproducible bug reports and supported release verification alongside engineering teams, earning conversion to a full-time role.</li>
+          </ul>
         </div>
-        <ul class="exp-bullets">
-          <li>Converted to full-time role after executing regression, exploratory, and release verification cycles across client platforms.</li>
-        </ul>
       </article>
 
-      <article class="tilt-card" data-cursor="Design">
-        <div class="exp-top">
-          <div>
-            <h3>UI/UX Designer</h3>
-            <p style="margin:0; color:#d4d4d8;">Prymis Technologies &amp; Steick Tech</p>
-          </div>
-          <span class="exp-date">Previous</span>
+      <article class="exp-item">
+        <div class="exp-date">Jul 2025 &ndash; Oct 2025</div>
+        <div>
+          <h3 class="exp-role">User Interface Designer &middot; Contract</h3>
+          <p class="exp-company">Prymis Technologies &middot; Remote</p>
+          <ul class="exp-bullets">
+            <li>Translated product requirements and user feedback into wireframes and high-fidelity Figma prototypes.</li>
+            <li>Ran iterative usability testing with cross-functional teams to uncover edge cases and streamline user flows before engineering handoff.</li>
+          </ul>
         </div>
-        <ul class="exp-bullets">
-          <li>Designed mobile interfaces, Figma prototypes, usability tests, and responsive developer handoffs.</li>
-        </ul>
+      </article>
+
+      <article class="exp-item">
+        <div class="exp-date">Mar 2025 &ndash; Jun 2025</div>
+        <div>
+          <h3 class="exp-role">Figma Designer &middot; Internship</h3>
+          <p class="exp-company">SterickTech &middot; Lahore, Hybrid</p>
+          <ul class="exp-bullets">
+            <li>Designed responsive web and mobile interfaces in Figma with structured developer handoff specifications.</li>
+            <li>Evaluated and refined user flows alongside product teams based on iterative feedback and usability checks.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="exp-item">
+        <div class="exp-date">Jul 2024 &ndash; Aug 2024</div>
+        <div>
+          <h3 class="exp-role">Information Technology Intern &middot; Internship</h3>
+          <p class="exp-company">Lucky Core Industries &middot; Sheikhupura, Punjab, Pakistan &middot; On-site</p>
+          <ul class="exp-bullets">
+            <li>Diagnosed and resolved 150+ hardware and software incidents across departments using structured root-cause analysis.</li>
+            <li>Provided direct end-user technical support and documented recurring issues to speed up resolution times.</li>
+          </ul>
+        </div>
       </article>
     </div>
   </section>
@@ -1948,13 +1999,13 @@
     // =========================================
     (function () {
       // A. Auto-tag section headers, cards, and footer for reveal
-      const targets = document.querySelectorAll(".section-head, .tilt-card, .footer");
+      const targets = document.querySelectorAll(".section-head, .tilt-card, .exp-item, .footer");
       targets.forEach((el) => {
         el.classList.add("scroll-reveal");
       });
 
       // Stagger delays inside grids and stacks
-      document.querySelectorAll(".grid-2, .grid-3, .exp-stack").forEach((group) => {
+      document.querySelectorAll(".grid-2, .grid-3, .exp-list").forEach((group) => {
         Array.from(group.children).forEach((child, idx) => {
           child.style.setProperty("--reveal-delay", `${idx * 90}ms`);
         });
