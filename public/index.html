@@ -38,6 +38,10 @@
       --yellow: #ffd60a;
       --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: "JetBrains Mono", monospace;
+      --prop-face: #121218;
+      --prop-cube-side: #18181b;
+      --prop-stroke: #3b82f6;
+      --prop-shadow: 0 18px 28px rgba(0, 0, 0, 0.42);
     }
 
     /* Light Mode Tokens */
@@ -53,6 +57,10 @@
       --blue: #2563eb;
       --blue-glow: rgba(37, 99, 235, 0.22);
       --yellow: #ffd60a;
+      --prop-face: #ffffff;
+      --prop-cube-side: #e4e4eb;
+      --prop-stroke: #2563eb;
+      --prop-shadow: 0 16px 32px rgba(11, 11, 15, 0.12);
     }
 
     /* Smooth theme transition */
@@ -843,11 +851,16 @@
       transform: translateX(-50%) translateY(0);
     }
 
+    /* Theme-aware 3D prop colors */
+
     /* =========================================
-       SECTION 3D DEPTH & FLOATING ACCENTS
+       SECTION SPACING & 3D PROPS
        ========================================= */
     .section {
+      position: relative;
       perspective: 1100px;
+      padding: 5.5rem 2rem;
+      overflow-x: clip;
     }
 
     /* True 3D pop-out depth inside tilt-cards */
@@ -868,28 +881,28 @@
       transform: translateZ(14px);
     }
 
-    /* Floating 3D geometric ornaments anchored to sections */
+    /* Floating 3D props anchored cleanly inside bounds */
     .sec-3d-prop {
       position: absolute;
       pointer-events: none;
-      z-index: 0;
-      opacity: 0.9;
+      z-index: 2;
       will-change: transform;
       animation: propFloat 6.5s ease-in-out infinite;
-      filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.35));
+      filter: drop-shadow(var(--prop-shadow));
     }
 
     .sec-3d-prop.prop-right {
-      right: -28px;
-      top: 40px;
-      width: 110px;
+      right: 1.5rem;
+      top: 2.5rem;
+      width: 96px;
       animation-delay: -1.5s;
     }
 
     .sec-3d-prop.prop-left {
-      left: -32px;
-      bottom: 40px;
-      width: 105px;
+      right: 1.5rem;
+      left: auto;
+      top: 2.5rem;
+      width: 90px;
       animation-delay: -3.2s;
     }
 
@@ -898,17 +911,51 @@
       50% { transform: translateY(-16px) rotate(6deg); }
     }
 
-    /* Interactive 3D Skills Stage */
+    /* =========================================
+       LIGHT MODE 3D ORBIT & BADGE POLISH
+       ========================================= */
+    [data-theme="light"] .orbit-core {
+      box-shadow:
+        -12px 0 32px rgba(255, 68, 34, 0.25),
+        12px 0 32px rgba(37, 99, 235, 0.25),
+        0 12px 24px rgba(11, 11, 15, 0.12);
+    }
+
+    [data-theme="light"] .orbit-ring {
+      border: 1.5px dashed rgba(11, 11, 15, 0.18);
+    }
+
+    [data-theme="light"] .orbit-node {
+      background: #ffffff;
+      color: #0b0b0f;
+      border-color: rgba(11, 11, 15, 0.1);
+      box-shadow: 0 8px 20px rgba(11, 11, 15, 0.08);
+    }
+
+    [data-theme="light"] .edu-badge-3d {
+      background: linear-gradient(145deg, rgba(255, 68, 34, 0.12), rgba(37, 99, 235, 0.12));
+      border-color: rgba(11, 11, 15, 0.1);
+      box-shadow: 0 10px 24px rgba(11, 11, 15, 0.06);
+    }
+
+    /* Balanced Skills layout spacing */
     .skills-3d-wrap {
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 2rem;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 2.5rem;
       align-items: center;
+    }
+
+    .skills-3d-wrap .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
     }
 
     .orbit-stage {
       position: relative;
-      height: 290px;
+      width: 100%;
+      height: 300px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -990,11 +1037,99 @@
       transform: translateZ(34px) rotate(6deg) scale(1.08);
     }
 
-    /* Hide extra 3D ornaments on mobile & print */
+    /* =========================================
+       FULL RESPONSIVENESS (TABLET & MOBILE)
+       ========================================= */
     @media (max-width: 900px) {
-      .sec-3d-prop { display: none; }
-      .skills-3d-wrap { grid-template-columns: 1fr; }
-      .orbit-stage { height: 220px; }
+      .section {
+        padding: 4rem 1.25rem;
+      }
+
+      .section-head {
+        margin-bottom: 2rem;
+        padding-right: 76px;
+      }
+
+      /* Keep 3D props visible on mobile, scaled cleanly */
+      .sec-3d-prop.prop-right,
+      .sec-3d-prop.prop-left {
+        display: block;
+        width: 60px;
+        top: 3.4rem;
+        right: 1.25rem;
+        opacity: 0.95;
+      }
+
+      .skills-3d-wrap {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .orbit-stage {
+        height: 240px;
+        margin: 0.5rem auto 0;
+      }
+
+      .orbit-ring {
+        width: 185px;
+        height: 185px;
+      }
+
+      .orbit-node {
+        font-size: 0.68rem;
+        padding: 0.28rem 0.6rem;
+        transform: translate(-50%, -50%) rotate(var(--angle)) translateX(92px) rotate(calc(var(--angle) * -1));
+      }
+
+      .orbit-core {
+        width: 64px;
+        height: 64px;
+        font-size: 1rem;
+        border-radius: 18px;
+      }
+
+      .tilt-card {
+        padding: 1.5rem;
+      }
+
+      .footer {
+        padding: 3rem 1.25rem 3.5rem;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+      }
+
+      .footer > div:last-child {
+        align-items: flex-start !important;
+        width: 100%;
+      }
+
+      .footer-email {
+        width: 100%;
+        justify-content: center;
+        font-size: 0.88rem;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .section {
+        padding: 3.25rem 1rem;
+      }
+
+      .sec-3d-prop.prop-right,
+      .sec-3d-prop.prop-left {
+        width: 50px;
+        right: 1rem;
+      }
+
+      .orbit-ring {
+        width: 160px;
+        height: 160px;
+      }
+
+      .orbit-node {
+        transform: translate(-50%, -50%) rotate(var(--angle)) translateX(80px) rotate(calc(var(--angle) * -1));
+      }
     }
 
     @media print {
@@ -1423,7 +1558,7 @@
           </linearGradient>
         </defs>
         <polygon points="60,12 104,36 60,60 16,36" fill="url(#cubeTop)" />
-        <polygon points="16,36 60,60 60,108 16,84" fill="#18181b" stroke="#ff4422" stroke-width="1.5" />
+        <polygon points="16,36 60,60 60,108 16,84" fill="var(--prop-cube-side)" stroke="#ff4422" stroke-width="1.5" />
         <polygon points="104,36 60,60 60,108 104,84" fill="url(#cubeRight)" />
       </svg>
     </div>
@@ -1486,7 +1621,7 @@
   <section id="experience" class="section">
     <div class="sec-3d-prop prop-left" data-parallax="-0.15" aria-hidden="true">
       <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="16" y="16" width="88" height="88" rx="22" fill="#121218" stroke="url(#cubeRight)" stroke-width="3" />
+        <rect x="16" y="16" width="88" height="88" rx="22" fill="var(--prop-face)" stroke="var(--prop-stroke)" stroke-width="3" />
         <path d="M48 44L32 60L48 76M72 44L88 60L72 76M64 38L56 82" stroke="#ff4422" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
       </svg>
     </div>
