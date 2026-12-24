@@ -329,22 +329,80 @@
       text-align: right;
     }
 
-    /* Responsive */
-    @media (max-width: 860px) {
-      .hero { grid-template-columns: 1fr; padding-top: 3rem; }
-      .portrait-wrap { margin: 0 auto; max-width: 300px; }
-      .row { grid-template-columns: 1fr; gap: 0.5rem; }
-      .nav-links { display: none; }
-      .footer-meta { text-align: left; }
+    /* Prevent horizontal overflow from marquee or offset frames */
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
     }
 
-    @media print {
-      body { background: #fff; color: #000; }
-      nav, .marquee, .btn, .portrait-wrap::before { display: none; }
-      .hero h1 .outline { color: #000; -webkit-text-stroke: 0; }
-      section { padding: 1.5rem 0; border-color: #ddd; }
-      .card { border-color: #ddd; background: #fff; }
-      .row-content ul, .card p, .row-meta, .hero-desc { color: #222; }
+    /* Tablet */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 3.5rem 6vw 3rem;
+        gap: 2.5rem;
+      }
+      .portrait-wrap {
+        margin: 0 auto;
+        max-width: 300px;
+      }
+      .row {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+      }
+      .nav-links {
+        display: none;
+      }
+      .footer-meta {
+        text-align: left;
+      }
+    }
+
+    /* Small Phones (360px – 600px) */
+    @media (max-width: 600px) {
+      nav {
+        padding: 1rem 5vw;
+      }
+      .hero {
+        padding: 2.5rem 5vw 2.5rem;
+      }
+      .hero h1 {
+        font-size: clamp(2.2rem, 11vw, 3.2rem);
+      }
+      .hero-desc {
+        font-size: 0.96rem;
+      }
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .btn {
+        justify-content: center;
+        width: 100%;
+      }
+      .portrait-wrap {
+        max-width: 250px;
+      }
+      .portrait-wrap::before {
+        inset: 10px -10px -10px 10px;
+      }
+      main {
+        padding: 0 5vw;
+      }
+      section {
+        padding: 3rem 0;
+      }
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        padding: 1.5rem;
+      }
+      footer {
+        padding: 3rem 5vw 2.5rem;
+        flex-direction: column;
+        align-items: flex-start;
+      }
     }
   </style>
 </head>
@@ -594,3 +652,4 @@
   </script>
 </body>
 </html>
+
