@@ -1857,7 +1857,11 @@
   <section id="stats" class="section" style="padding-top: 2rem; padding-bottom: 2rem;">
     <div class="grid-3">
       <div class="tilt-card" data-cursor="Experience">
-        <div class="stat-num">1+ <span>yr</span></div>
+        <div
+          id="experience-duration"
+          class="stat-num"
+          data-duration-start="2024-07-01"
+        >2 <span>yrs</span> 5 <span>mos</span></div>
         <p style="margin:0;">Full-stack QA &amp; Release Engineering</p>
       </div>
       <div class="tilt-card" data-cursor="Resolved">
@@ -2203,9 +2207,16 @@
       <div class="tilt-card" data-cursor="Fazaia">
         <div class="exp-top" style="margin:0;">
           <div>
-            <h3>Intermediate / Higher Secondary Education</h3>
+            <h3>ICS</h3>
             <p style="margin:0;">Fazaia College Lahore</p>
           </div>
+          <div class="edu-badge-3d" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10L12 5 2 10l10 5 10-5z" />
+              <path d="M6 12v5c3 3 9 3 12 0v-5" />
+            </svg>
+          </div>
+          <span class="exp-date">Jun 2021</span>
         </div>
       </div>
     </div>
@@ -2540,6 +2551,51 @@
         });
       });
     }
+
+    // Live exact professional duration
+    const experienceDuration = document.getElementById("experience-duration");
+
+    function updateExperienceDuration() {
+      if (!experienceDuration) return;
+
+      const start = new Date(`${experienceDuration.dataset.durationStart}T00:00:00`);
+      const now = new Date();
+      let years = now.getFullYear() - start.getFullYear();
+      let months = now.getMonth() - start.getMonth();
+
+      if (now.getDate() < start.getDate()) {
+        months -= 1;
+      }
+      if (months < 0) {
+        years -= 1;
+        months += 12;
+      }
+
+      years = Math.max(0, years);
+      months = Math.max(0, months);
+
+      const yearLabel = years === 1 ? "yr" : "yrs";
+      const monthLabel = months === 1 ? "mo" : "mos";
+      let html = "";
+
+      if (years > 0) {
+        html += `${years} <span>${yearLabel}</span>`;
+      }
+      if (months > 0) {
+        html += `${html ? " " : ""}${months} <span>${monthLabel}</span>`;
+      }
+      if (!html) {
+        html = `0 <span>${monthLabel}</span>`;
+      }
+
+      experienceDuration.innerHTML = html;
+    }
+
+    updateExperienceDuration();
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) updateExperienceDuration();
+    });
+    window.setInterval(updateExperienceDuration, 24 * 60 * 60 * 1000);
 
     // =========================================
     // 8. SCROLL ANIMATIONS ENGINE
