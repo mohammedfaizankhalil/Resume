@@ -10,6 +10,7 @@
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap"
     rel="stylesheet"
   />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 
   <script>
     (function () {
@@ -392,6 +393,10 @@
       background: var(--coral);
       border-color: var(--coral);
       box-shadow: 0 0 18px var(--coral-glow);
+    }
+
+    .hero-copy .btn-resume {
+      margin-top: 1.25rem;
     }
 
     /* =========================================
@@ -1745,7 +1750,7 @@
         <li><a href="#skills">Skills</a></li>
         <li><a href="#certifications">Certifications</a></li>
         <li><a href="#contact">Contact</a></li>
-        <li><button class="btn-pdf-nav" onclick="window.print()">Download PDF</button></li>
+        <li><button type="button" class="btn-pdf-nav btn-resume" onclick="downloadATSResume()">Resume PDF</button></li>
       </ul>
 
       <!-- Always visible on both Desktop & Mobile -->
@@ -1773,12 +1778,13 @@
   <section id="hero" class="hero">
     <div class="hero-copy">
       <div class="hero-title-wrap">
-        <h1>Hi, I&rsquo;m Faizan</h1>
+        <h1 class="hero-name" data-resume-name="Muhammad Faizan Khalil">Hi, I&rsquo;m Faizan</h1>
         <span class="name-badge-static">Faizan K.</span>
       </div>
       <p class="hero-sub">
         I build <strong>reliable backend APIs</strong> and <strong>automated QA systems</strong> for apps and websites.
       </p>
+      <button type="button" class="btn-pdf-nav btn-resume" onclick="downloadATSResume()">Resume PDF</button>
     </div>
 
     <!-- 3D Parallax Stage -->
@@ -2281,9 +2287,10 @@
     </div>
 
     <div style="display:flex; flex-direction:column; align-items:flex-end; gap:0.85rem;">
-      <button id="copy-email" class="footer-email" data-cursor="Copy!">
+      <button id="copy-email" class="footer-email contact-email" data-cursor="Copy!">
         mohammedfaizankhalil@gmail.com
       </button>
+      <button type="button" class="btn-pdf-nav btn-resume" onclick="downloadATSResume()">Resume PDF</button>
       <div class="visitor-badge">
         VISITS: <strong id="visitor-count">&mdash;</strong>
       </div>
@@ -2293,6 +2300,214 @@
   <div class="toast" id="toast">Email Copied!</div>
 
   <script>
+    function downloadATSResume() {
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        alert("PDF library is still loading. Please try again in a second.");
+        return;
+      }
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ unit: "pt", format: "letter" });
+      const marginX = 36;
+      const marginTop = 36;
+      const marginBottom = 34;
+      const pageW = doc.internal.pageSize.getWidth();
+      const pageH = doc.internal.pageSize.getHeight();
+      const contentW = pageW - marginX * 2;
+      let y = marginTop;
+
+      const ensureSpace = (needed = 16) => {
+        if (y + needed > pageH - marginBottom) {
+          doc.addPage();
+          y = marginTop;
+        }
+      };
+
+      const addSection = (title) => {
+        ensureSpace(26);
+        y += 9;
+        doc.setFont("times", "normal");
+        doc.setTextColor(0, 0, 0);
+
+        const upper = title.toUpperCase();
+        let x = marginX;
+        for (let i = 0; i < upper.length; i++) {
+          const ch = upper[i];
+          const isWordStart = i === 0 || upper[i - 1] === " ";
+          doc.setFontSize(isWordStart ? 12 : 9.8);
+          doc.text(ch, x, y);
+          x += doc.getTextWidth(ch) + (ch === " " ? 1.5 : 0.4);
+        }
+
+        y += 3;
+        doc.setDrawColor(0, 0, 0);
+        doc.setLineWidth(0.45);
+        doc.line(marginX, y, pageW - marginX, y);
+        y += 11.5;
+      };
+
+      const addRow = (left, right, size = 10, leftStyle = "bold", rightStyle = "normal", gapAfter = 11.5) => {
+        ensureSpace(gapAfter + 4);
+        doc.setFont("times", leftStyle);
+        doc.setFontSize(size);
+        doc.setTextColor(0, 0, 0);
+        if (left) doc.text(left, marginX, y);
+        if (right) {
+          doc.setFont("times", rightStyle);
+          doc.setFontSize(size - 0.5);
+          doc.text(right, pageW - marginX, y, { align: "right" });
+        }
+        y += gapAfter;
+      };
+
+      const addBullet = (text) => {
+        const clean = text.replace(/\s+/g, " ").trim();
+        if (!clean) return;
+        doc.setFont("times", "normal");
+        doc.setFontSize(9.5);
+        const bulletX = marginX + 12;
+        const textX = marginX + 20;
+        const lines = doc.splitTextToSize(clean, contentW - 22);
+        ensureSpace(lines.length * 11 + 2);
+        doc.text("•", bulletX, y);
+        doc.text(lines, textX, y);
+        y += lines.length * 11;
+      };
+
+      const nameEl = document.querySelector(".hero-name");
+      const fullName = nameEl?.dataset.resumeName || nameEl?.textContent.trim() || "Muhammad Faizan Khalil";
+      const email = document.querySelector(".contact-email")?.textContent.trim() || "mohammedfaizankhalil@gmail.com";
+      const linkedinHref = document.querySelector('a[href*="linkedin.com"]')?.getAttribute("href") ||
+        "https://www.linkedin.com/in/muhammed-faizan-52b158403";
+
+      doc.setFont("times", "bold");
+      doc.setFontSize(22);
+      doc.setTextColor(0, 0, 0);
+      doc.text(fullName, pageW / 2, y + 6, { align: "center" });
+      y += 20;
+
+      doc.setFont("times", "normal");
+      doc.setFontSize(9.5);
+      const sep = "  |  ";
+      const parts = [
+        { text: "+92 304 7157085", url: null },
+        { text: email, url: `mailto:${email}` },
+        { text: "linkedin.com/in/muhammed-faizan-52b158403", url: linkedinHref },
+        { text: "my-resume.mohammedfaizankhalil.workers.dev", url: "https://my-resume.mohammedfaizankhalil.workers.dev" }
+      ];
+      const totalW = parts.reduce((sum, p, idx) =>
+        sum + doc.getTextWidth(p.text) + (idx < parts.length - 1 ? doc.getTextWidth(sep) : 0), 0);
+      let cx = (pageW - totalW) / 2;
+      parts.forEach((p, idx) => {
+        const w = doc.getTextWidth(p.text);
+        doc.text(p.text, cx, y);
+        if (p.url) {
+          doc.setLineWidth(0.35);
+          doc.line(cx, y + 1.2, cx + w, y + 1.2);
+          doc.link(cx, y - 8, w, 10, { url: p.url });
+        }
+        cx += w;
+        if (idx < parts.length - 1) {
+          doc.text(sep, cx, y);
+          cx += doc.getTextWidth(sep);
+        }
+      });
+      y += 6;
+
+      const eduItems = document.querySelectorAll("#education .exp-top");
+      if (eduItems.length) {
+        addSection("Education");
+        eduItems.forEach((row) => {
+          const degree = row.querySelector("h3")?.textContent.trim() || "";
+          const school = row.querySelector("p")?.textContent.trim() || "";
+          const date = row.querySelector(".exp-date")?.textContent.trim() || "";
+          addRow(school, "Lahore, Pakistan", 10, "bold", "normal", 11);
+          addRow(degree, date, 9.5, "italic", "italic", 13);
+        });
+        y -= 2;
+      }
+
+      const companies = document.querySelectorAll("#experience .timeline-company");
+      if (companies.length) {
+        addSection("Experience");
+        companies.forEach((comp) => {
+          const companyName = comp.querySelector(".company-name")?.textContent.trim() || "";
+          const companyMeta = comp.querySelector(".company-meta")?.textContent.trim() || "";
+          comp.querySelectorAll(".role-entry").forEach((role) => {
+            const title = role.querySelector(".role-title")?.textContent.trim() || "";
+            const date = role.querySelector(".role-date")?.textContent.trim() || "";
+            addRow(title, date, 10, "bold", "normal", 11);
+            addRow(companyName, companyMeta, 9.5, "italic", "italic", 11.5);
+            role.querySelectorAll(".role-bullets li").forEach((li) => addBullet(li.textContent));
+            y += 5;
+          });
+        });
+        y -= 2;
+      }
+
+      const projects = document.querySelectorAll("#work article");
+      if (projects.length) {
+        addSection("Projects");
+        projects.forEach((card) => {
+          const title = card.querySelector("h3")?.textContent.trim() || "";
+          const stack = card.querySelector(".pills")?.textContent.replace(/\s+/g, " ").trim() || "";
+          ensureSpace(16);
+          doc.setFont("times", "bold");
+          doc.setFontSize(10);
+          doc.text(title, marginX, y);
+          if (stack) {
+            const tw = doc.getTextWidth(title);
+            doc.setFont("times", "normal");
+            doc.text("  |  ", marginX + tw, y);
+            const sw = doc.getTextWidth("  |  ");
+            doc.setFont("times", "italic");
+            doc.setFontSize(9.5);
+            doc.text(stack, marginX + tw + sw, y);
+          }
+          y += 11.5;
+          card.querySelectorAll("p").forEach((p) => addBullet(p.textContent));
+          y += 3.5;
+        });
+      }
+
+      const tabs = document.querySelectorAll("#skills .skill-tab");
+      if (tabs.length) {
+        addSection("Technical Skills");
+        tabs.forEach((tab) => {
+          const label = tab.textContent.trim();
+          const panelId = tab.getAttribute("aria-controls");
+          const panel = panelId ? document.getElementById(panelId) : null;
+          if (!panel) return;
+          const skills = Array.from(panel.querySelectorAll(".skill-name"))
+            .map((skill) => skill.textContent.trim())
+            .filter(Boolean)
+            .join(", ");
+          ensureSpace(14);
+          doc.setFont("times", "bold");
+          doc.setFontSize(9.5);
+          const prefix = `${label}: `;
+          doc.text(prefix, marginX + 6, y);
+          const pw = doc.getTextWidth(prefix);
+          doc.setFont("times", "normal");
+          const lines = doc.splitTextToSize(skills, contentW - 6 - pw);
+          doc.text(lines, marginX + 6 + pw, y);
+          y += lines.length * 11 + 1.5;
+        });
+      }
+
+      const certs = document.querySelectorAll("#certifications .cert-card");
+      if (certs.length) {
+        addSection("Certifications");
+        certs.forEach((card) => {
+          const title = card.querySelector(".cert-title")?.textContent.trim() || "";
+          const issuer = card.querySelector(".cert-issuer")?.textContent.trim() || "";
+          addBullet(issuer ? `${title} — ${issuer}` : title);
+        });
+      }
+
+      doc.save(`${fullName.replace(/\s+/g, "-")}-Resume.pdf`);
+    }
+
     // 1. Smooth Cursor-Following Tag ("Faizan K.")
     const follower = document.getElementById("cursor-follower");
     const cursorTag = document.getElementById("cursor-tag");
