@@ -758,6 +758,20 @@
       margin-bottom: 0.9rem;
     }
 
+    .runner-link {
+      display: inline-flex;
+      align-items: center;
+      color: var(--coral);
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 0.22em;
+    }
+
+    .runner-link:hover {
+      color: var(--blue);
+    }
+
     .exp-top {
       display: flex;
       justify-content: space-between;
@@ -1446,6 +1460,7 @@
         <li><a href="#work" class="active">Work</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#skills">Skills</a></li>
+        <li><a href="#certifications">Certifications</a></li>
         <li><a href="#contact">Contact</a></li>
         <li><button class="btn-pdf-nav" onclick="window.print()">Download PDF</button></li>
       </ul>
@@ -1804,6 +1819,48 @@
         </div>
         <span class="exp-date">Graduated Jan 2026</span>
       </div>
+    </div>
+  </section>
+
+  <!-- Certifications -->
+  <section id="certifications" class="section">
+    <div class="section-head">
+      <p class="section-eyebrow">05 / Credentials</p>
+      <h2 class="section-title">Certifications</h2>
+    </div>
+
+    <div class="exp-list">
+      <article class="exp-item">
+        <div class="exp-date">Claude Academy</div>
+        <div>
+          <h3 class="exp-role">AI Fluency: Framework and foundations</h3>
+          <p class="exp-company">Completion badge &middot; Sep 10, 2026</p>
+          <a
+            href="https://academy.claude.com/verify/b21f5827a59eabdbc606525899e5a55b"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="runner-link"
+          >
+            Verify credential &rarr;
+          </a>
+        </div>
+      </article>
+
+      <article class="exp-item">
+        <div class="exp-date">Coursera</div>
+        <div>
+          <h3 class="exp-role">Foundations of User Experience (UX) Design</h3>
+          <p class="exp-company">Verified certificate &middot; Aug 4, 2025 &middot; ID: LWOFLH07HGEK</p>
+          <a
+            href="https://coursera.org/verify/LWOFLH07HGEK"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="runner-link"
+          >
+            Verify credential &rarr;
+          </a>
+        </div>
+      </article>
     </div>
   </section>
 
