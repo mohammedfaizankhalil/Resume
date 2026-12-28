@@ -2700,7 +2700,7 @@
     // 6. Live Cloudflare Workers KV Visitor Counter
     const countEl = document.getElementById("visitor-count");
     const method = sessionStorage.getItem("resume_counted") ? "GET" : "POST";
-    fetch("https://my-resume.mohammedfaizankhalil.workers.dev/api/visits", { method })
+    fetch("https://my-resume.mohammedfaizankhalil.workers.dev/api/views", { method })
       .then((r) => r.json())
       .then((d) => {
         if (d && d.count !== undefined) {
